@@ -1,0 +1,1466 @@
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GaphopUI - Modern Roblox UI Library</title>
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <style>
+        :root {
+            /* Fluent Design / Windows 11 Inspired Colors */
+            --hue: 210;
+            --accent: #00A2FF;
+            --accent-hover: #008be5;
+            --accent-active: #0076c4;
+            
+            /* Dark Theme (Default) */
+            --bg-base: #0f151a;
+            --bg-surface: rgba(20, 27, 33, 0.7);
+            --bg-surface-solid: #141b21;
+            --bg-surface-hover: rgba(255, 255, 255, 0.05);
+            --bg-surface-active: rgba(255, 255, 255, 0.08);
+            
+            --border-subtle: rgba(255, 255, 255, 0.08);
+            --border-strong: rgba(255, 255, 255, 0.15);
+            
+            --text-primary: #ffffff;
+            --text-secondary: #a0aec0;
+            --text-muted: #718096;
+            
+            --code-bg: #0b0f13;
+            --code-border: rgba(255,255,255,0.05);
+            
+            /* Syntax Highlighting (Dark) */
+            --sh-keyword: #ff7b72;
+            --sh-string: #a5d6ff;
+            --sh-number: #79c0ff;
+            --sh-function: #d2a8ff;
+            --sh-comment: #8b949e;
+            --sh-property: #79c0ff;
+            
+            /* Geometry */
+            --radius-sm: 6px;
+            --radius-md: 10px;
+            --radius-lg: 14px;
+            --radius-full: 9999px;
+            
+            /* Shadows */
+            --shadow-sm: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --shadow-md: 0 10px 15px -3px rgba(0, 0, 0, 0.2), 0 4px 6px -2px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.3), 0 10px 10px -5px rgba(0, 0, 0, 0.2);
+            --shadow-glow: 0 0 20px rgba(0, 162, 255, 0.15);
+            
+            /* Effects */
+            --acrylic-blur: blur(20px) saturate(150%);
+            
+            /* Layout */
+            --sidebar-width: 280px;
+            --topbar-height: 64px;
+        }
+
+        [data-theme="light"] {
+            --bg-base: #f3f3f3;
+            --bg-surface: rgba(255, 255, 255, 0.8);
+            --bg-surface-solid: #ffffff;
+            --bg-surface-hover: rgba(0, 0, 0, 0.04);
+            --bg-surface-active: rgba(0, 0, 0, 0.08);
+            
+            --border-subtle: rgba(0, 0, 0, 0.08);
+            --border-strong: rgba(0, 0, 0, 0.15);
+            
+            --text-primary: #111827;
+            --text-secondary: #4b5563;
+            --text-muted: #9ca3af;
+            
+            --code-bg: #f8f9fa;
+            --code-border: rgba(0,0,0,0.05);
+            
+            /* Syntax Highlighting (Light) */
+            --sh-keyword: #d73a49;
+            --sh-string: #032f62;
+            --sh-number: #005cc5;
+            --sh-function: #6f42c1;
+            --sh-comment: #6a737d;
+            --sh-property: #005cc5;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: calc(var(--topbar-height) + 24px);
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background-color: var(--bg-base);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+            transition: background-color 0.3s ease, color 0.3s ease;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar { width: 10px; height: 10px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb {
+            background: var(--border-strong);
+            border-radius: var(--radius-full);
+            border: 2px solid var(--bg-base);
+        }
+        ::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }
+
+        a {
+            color: var(--accent);
+            text-decoration: none;
+            transition: color 0.2s ease;
+        }
+        a:hover { color: var(--accent-hover); }
+
+        .app-container {
+            display: flex;
+            min-height: 100vh;
+            flex-direction: column;
+        }
+
+        .topbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: var(--topbar-height);
+            background: var(--bg-surface);
+            backdrop-filter: var(--acrylic-blur);
+            -webkit-backdrop-filter: var(--acrylic-blur);
+            border-bottom: 1px solid var(--border-subtle);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 24px;
+            z-index: 100;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .topbar-left { display: flex; align-items: center; gap: 16px; }
+
+        .logo {
+            font-size: 1.25rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--text-primary);
+        }
+        .logo i { color: var(--accent); }
+
+        .version-badge {
+            background: rgba(0, 162, 255, 0.1);
+            color: var(--accent);
+            padding: 2px 8px;
+            border-radius: var(--radius-sm);
+            font-size: 0.75rem;
+            font-weight: 600;
+            border: 1px solid rgba(0, 162, 255, 0.2);
+        }
+
+        .topbar-right { display: flex; align-items: center; gap: 12px; }
+
+        .search-container { position: relative; margin-right: 16px; }
+
+        .search-input {
+            background: var(--bg-base);
+            border: 1px solid var(--border-subtle);
+            color: var(--text-primary);
+            padding: 8px 16px 8px 36px;
+            border-radius: var(--radius-md);
+            width: 240px;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.875rem;
+            transition: all 0.2s ease;
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(0, 162, 255, 0.15);
+            width: 280px;
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-muted);
+            pointer-events: none;
+        }
+        
+        .search-results {
+            position: absolute;
+            top: calc(100% + 8px);
+            left: 0;
+            right: 0;
+            background: var(--bg-surface-solid);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-lg);
+            display: none;
+            flex-direction: column;
+            max-height: 300px;
+            overflow-y: auto;
+            z-index: 101;
+        }
+        
+        .search-results.active { display: flex; }
+        
+        .search-result-item {
+            padding: 10px 16px;
+            border-bottom: 1px solid var(--border-subtle);
+            cursor: pointer;
+            transition: background 0.2s;
+            text-decoration: none;
+            color: inherit;
+        }
+        
+        .search-result-item:hover { background: var(--bg-surface-hover); }
+        .search-result-item:last-child { border-bottom: none; }
+        .search-result-title { font-weight: 600; font-size: 0.875rem; color: var(--text-primary); }
+        .search-result-excerpt { font-size: 0.75rem; color: var(--text-secondary); margin-top: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+        /* Buttons */
+        .btn-icon {
+            background: transparent;
+            border: none;
+            color: var(--text-secondary);
+            width: 36px;
+            height: 36px;
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .btn-icon:hover { background: var(--bg-surface-hover); color: var(--text-primary); }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            background: var(--bg-surface-hover);
+            color: var(--text-primary);
+            border: 1px solid var(--border-subtle);
+            padding: 8px 16px;
+            border-radius: var(--radius-md);
+            font-weight: 500;
+            font-size: 0.875rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            position: relative;
+            overflow: hidden;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .btn:hover {
+            background: var(--bg-surface-active);
+            transform: translateY(-1px);
+        }
+        
+        .btn:active { transform: scale(0.98); }
+
+        .btn-primary {
+            background: var(--accent);
+            color: white;
+            border-color: var(--accent);
+            box-shadow: 0 2px 10px rgba(0, 162, 255, 0.3);
+        }
+
+        .btn-primary:hover {
+            background: var(--accent-hover);
+            border-color: var(--accent-hover);
+            box-shadow: 0 4px 12px rgba(0, 162, 255, 0.4);
+        }
+
+        .main-container {
+            display: flex;
+            flex: 1;
+            margin-top: var(--topbar-height);
+        }
+
+        .sidebar {
+            width: var(--sidebar-width);
+            background: transparent;
+            border-right: 1px solid var(--border-subtle);
+            height: calc(100vh - var(--topbar-height));
+            position: fixed;
+            top: var(--topbar-height);
+            left: 0;
+            overflow-y: auto;
+            padding: 24px 16px;
+            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: 90;
+        }
+        
+        .sidebar-profile {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px;
+            border-radius: var(--radius-md);
+            background: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            margin-bottom: 24px;
+        }
+        
+        .sidebar-profile-avatar {
+            width: 32px;
+            height: 32px;
+            border-radius: var(--radius-sm);
+            background: var(--accent);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 0.875rem;
+        }
+        
+        .sidebar-profile-info { display: flex; flex-direction: column; }
+        .sidebar-profile-name { font-size: 0.875rem; font-weight: 600; }
+        .sidebar-profile-role { font-size: 0.75rem; color: var(--text-secondary); }
+
+        .sidebar-nav { display: flex; flex-direction: column; gap: 4px; }
+        .sidebar-category {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--text-muted);
+            font-weight: 700;
+            margin: 16px 0 8px 12px;
+        }
+
+        .sidebar-link {
+            display: block;
+            padding: 8px 12px;
+            color: var(--text-secondary);
+            border-radius: var(--radius-md);
+            font-size: 0.875rem;
+            transition: all 0.2s ease;
+            position: relative;
+        }
+
+        .sidebar-link:hover { color: var(--text-primary); background: var(--bg-surface-hover); }
+        .sidebar-link.active { color: var(--accent); background: rgba(0, 162, 255, 0.1); font-weight: 500; }
+        .sidebar-link.active::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 20%;
+            bottom: 20%;
+            width: 3px;
+            background: var(--accent);
+            border-radius: 0 4px 4px 0;
+        }
+
+        /* Content Area */
+        .content {
+            flex: 1;
+            margin-left: var(--sidebar-width);
+            padding: 40px;
+            max-width: 1100px;
+        }
+
+        section {
+            margin-bottom: 64px;
+            scroll-margin-top: calc(var(--topbar-height) + 40px);
+            animation: fadeIn 0.6s ease forwards;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h1 { font-size: 2.5rem; font-weight: 700; margin-bottom: 16px; letter-spacing: -0.02em; }
+        h2 { font-size: 1.75rem; font-weight: 600; margin-top: 48px; margin-bottom: 16px; padding-bottom: 8px; border-bottom: 1px solid var(--border-subtle); }
+        h3 { font-size: 1.25rem; font-weight: 600; margin-top: 32px; margin-bottom: 12px; }
+        p { margin-bottom: 16px; color: var(--text-secondary); font-size: 1rem; }
+        .lead { font-size: 1.25rem; color: var(--text-secondary); margin-bottom: 32px; max-width: 800px; }
+
+        .hero { padding: 80px 0; text-align: center; position: relative; }
+        .hero-glow {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(0, 162, 255, 0.15) 0%, rgba(0,0,0,0) 70%);
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .hero h1 { font-size: 4rem; margin-bottom: 24px; background: linear-gradient(135deg, #fff 0%, #a0aec0 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        [data-theme="light"] .hero h1 { background: linear-gradient(135deg, #111827 0%, #4b5563 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        
+        .hero p { font-size: 1.5rem; max-width: 600px; margin: 0 auto 40px auto; }
+        .hero-buttons { display: flex; justify-content: center; gap: 16px; }
+
+        .hero-image-container {
+            margin-top: 60px;
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            border: 1px solid var(--border-subtle);
+            box-shadow: var(--shadow-lg), var(--shadow-glow);
+            position: relative;
+        }
+        .hero-image-container img { width: 100%; display: block; }
+        
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 24px;
+            margin-top: 24px;
+        }
+        
+        .gallery-item {
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            border: 1px solid var(--border-subtle);
+            box-shadow: var(--shadow-md);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .gallery-item:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg), var(--shadow-glow);
+        }
+        
+        .gallery-item img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* Badges */
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            padding: 4px 10px;
+            border-radius: var(--radius-full);
+            font-size: 0.75rem;
+            font-weight: 600;
+            margin-bottom: 16px;
+            gap: 6px;
+        }
+        .badge-warning { background: rgba(245, 158, 11, 0.1); color: #f59e0b; border: 1px solid rgba(245, 158, 11, 0.2); }
+        .badge-info { background: rgba(0, 162, 255, 0.1); color: var(--accent); border: 1px solid rgba(0, 162, 255, 0.2); }
+
+        /* Code Blocks */
+        .code-container {
+            background: var(--code-bg);
+            border: 1px solid var(--code-border);
+            border-radius: var(--radius-lg);
+            margin: 24px 0;
+            overflow: hidden;
+            position: relative;
+            box-shadow: var(--shadow-md);
+        }
+
+        .code-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 16px;
+            background: rgba(255, 255, 255, 0.03);
+            border-bottom: 1px solid var(--code-border);
+        }
+        [data-theme="light"] .code-header { background: rgba(0, 0, 0, 0.03); }
+
+        .code-lang {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+        }
+
+        .code-content-wrapper { display: flex; overflow-x: auto; padding: 16px 0; }
+
+        .line-numbers {
+            padding: 0 16px;
+            text-align: right;
+            color: var(--text-muted);
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.875rem;
+            user-select: none;
+            border-right: 1px solid var(--code-border);
+        }
+
+        .code-block {
+            margin: 0;
+            padding: 0 16px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.875rem;
+            color: var(--text-primary);
+            line-height: 1.5;
+            white-space: pre;
+        }
+
+        /* Syntax Highlight Classes */
+        .sh-kw { color: var(--sh-keyword); font-weight: 500; }
+        .sh-str { color: var(--sh-string); }
+        .sh-num { color: var(--sh-number); }
+        .sh-func { color: var(--sh-function); }
+        .sh-com { color: var(--sh-comment); font-style: italic; }
+        .sh-prop { color: var(--sh-property); }
+
+        /* Interactive Demo Overlays */
+        .demo-overlay {
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(4px);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+        .demo-overlay.active { opacity: 1; pointer-events: all; }
+
+        .demo-modal {
+            background: var(--bg-surface-solid);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-lg);
+            width: 400px;
+            max-width: 90%;
+            box-shadow: var(--shadow-lg);
+            transform: scale(0.95) translateY(10px);
+            transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+            overflow: hidden;
+        }
+        .demo-overlay.active .demo-modal { transform: scale(1) translateY(0); }
+
+        .demo-modal-header { padding: 16px 24px; border-bottom: 1px solid var(--border-subtle); font-weight: 600; font-size: 1.125rem; }
+        .demo-modal-body { padding: 24px; color: var(--text-secondary); }
+        .demo-modal-footer {
+            padding: 16px 24px;
+            border-top: 1px solid var(--border-subtle);
+            display: flex;
+            justify-content: flex-end;
+            gap: 12px;
+            background: rgba(0,0,0,0.1);
+        }
+        [data-theme="light"] .demo-modal-footer { background: rgba(0,0,0,0.02); }
+
+        /* Notification Demo */
+        .demo-notification {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            background: var(--bg-surface-solid);
+            border: 1px solid var(--border-subtle);
+            border-left: 4px solid var(--accent);
+            border-radius: var(--radius-md);
+            padding: 16px 20px;
+            width: 320px;
+            box-shadow: var(--shadow-lg);
+            transform: translateX(120%);
+            transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+            z-index: 1000;
+        }
+        .demo-notification.active { transform: translateX(0); }
+        .demo-notification-title { font-weight: 600; margin-bottom: 4px; display: flex; align-items: center; gap: 8px;}
+        .demo-notification-desc { color: var(--text-secondary); font-size: 0.875rem; }
+
+        /* Back to top */
+        .back-to-top {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            background: var(--bg-surface-solid);
+            color: var(--text-primary);
+            border: 1px solid var(--border-subtle);
+            width: 44px;
+            height: 44px;
+            border-radius: var(--radius-full);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: var(--shadow-md);
+            opacity: 0;
+            pointer-events: none;
+            transition: all 0.3s ease;
+            z-index: 99;
+        }
+        .back-to-top.visible { opacity: 1; pointer-events: all; }
+        .back-to-top:hover { background: var(--bg-surface-hover); transform: translateY(-3px); }
+
+        /* Footer */
+        footer {
+            margin-top: 80px;
+            padding: 40px 0;
+            border-top: 1px solid var(--border-subtle);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: var(--text-muted);
+            font-size: 0.875rem;
+        }
+
+        /* Mobile Responsive */
+        .menu-btn { display: none; }
+        @media (max-width: 768px) {
+            .sidebar {
+                transform: translateX(-100%);
+                background: var(--bg-surface-solid);
+            }
+            .sidebar.active { transform: translateX(0); box-shadow: var(--shadow-lg); }
+            .content { margin-left: 0; padding: 24px 16px; }
+            .menu-btn { display: flex; }
+            .search-input { width: 160px; }
+            .search-input:focus { width: 200px; }
+            .hero h1 { font-size: 2.5rem; }
+            .hero p { font-size: 1.125rem; }
+            .hero-buttons { flex-direction: column; }
+        }
+
+        /* Ripple Effect */
+        .ripple {
+            position: absolute;
+            border-radius: 50%;
+            transform: scale(0);
+            animation: ripple-anim 600ms linear;
+            background-color: rgba(255, 255, 255, 0.3);
+            pointer-events: none;
+        }
+        [data-theme="light"] .ripple { background-color: rgba(0, 0, 0, 0.1); }
+        @keyframes ripple-anim { to { transform: scale(4); opacity: 0; } }
+    </style>
+</head>
+<body>
+
+    <header class="topbar">
+        <div class="topbar-left">
+            <button class="btn-icon menu-btn" id="menu-btn" aria-label="Toggle Menu">
+                <i data-lucide="menu"></i>
+            </button>
+            <a href="#home" class="logo">
+                <i data-lucide="layout-dashboard"></i>
+                GaphopUI
+            </a>
+            <span class="version-badge">v3.0.0</span>
+        </div>
+        <div class="topbar-right">
+            <div class="search-container">
+                <i data-lucide="search" class="search-icon" style="width: 16px; height: 16px;"></i>
+                <input type="text" id="search-input" class="search-input" placeholder="Search documentation..." autocomplete="off">
+                <div class="search-results" id="search-results"></div>
+            </div>
+            <a href="https://github.com/gaphop123/GaphopUI" target="_blank" class="btn-icon" title="GitHub">
+                <i data-lucide="github"></i>
+            </a>
+            <button class="btn-icon" id="theme-toggle" title="Toggle Theme">
+                <i data-lucide="sun" class="sun-icon" style="display: none;"></i>
+                <i data-lucide="moon" class="moon-icon"></i>
+            </button>
+        </div>
+    </header>
+
+    <div class="app-container">
+        <div class="main-container">
+            <aside class="sidebar" id="sidebar">
+                <div class="sidebar-profile">
+                    <img src="https://raw.githubusercontent.com/gaphop123/GaphopUI/main/820.png" class="sidebar-profile-avatar" alt="Creator Avatar" style="object-fit: cover; border: 1px solid var(--border-subtle);">
+                    <div class="sidebar-profile-info">
+                        <span class="sidebar-profile-name">Roblox820kchg</span>
+                        <span class="sidebar-profile-role">Creator</span>
+                    </div>
+                </div>
+
+                <nav class="sidebar-nav" id="sidebar-nav">
+                    <div class="sidebar-category">Getting Started</div>
+                    <a href="#home" class="sidebar-link active">Home</a>
+                    <a href="#introduction" class="sidebar-link">Introduction</a>
+                    <a href="#installation" class="sidebar-link">Installation</a>
+                    
+                    <div class="sidebar-category">Core</div>
+                    <a href="#window" class="sidebar-link">Window</a>
+                    <a href="#tabs" class="sidebar-link">Tabs</a>
+                    <a href="#section" class="sidebar-link">Section</a>
+                    
+                    <div class="sidebar-category">Components</div>
+                    <a href="#notification" class="sidebar-link">Notification</a>
+                    <a href="#prompt" class="sidebar-link">Prompt</a>
+                    <a href="#button" class="sidebar-link">Button</a>
+                    <a href="#toggle" class="sidebar-link">Toggle</a>
+                    <a href="#slider" class="sidebar-link">Slider</a>
+                    <a href="#input" class="sidebar-link">Input</a>
+                    <a href="#dropdown" class="sidebar-link">Dropdown</a>
+                    <a href="#color-picker" class="sidebar-link">Color Picker</a>
+                    <a href="#keybind" class="sidebar-link">Keybind</a>
+                    
+                    <div class="sidebar-category">Resources</div>
+                    <a href="#complete-example" class="sidebar-link">Complete Example</a>
+                    <a href="#api-reference" class="sidebar-link">API Reference</a>
+                    <a href="#faq" class="sidebar-link">FAQ</a>
+                </nav>
+            </aside>
+
+            <main class="content" id="main-content">
+                
+                <!-- Home Section -->
+                <section id="home" class="hero">
+                    <div class="hero-glow"></div>
+                    <h1>GaphopUI</h1>
+                    <p>Modern Roblox UI Library</p>
+                    <div class="hero-buttons">
+                        <a href="#installation" class="btn btn-primary ripple-btn">Get Started</a>
+                        <a href="https://github.com/gaphop123/GaphopUI" target="_blank" class="btn ripple-btn">
+                            <i data-lucide="github" style="width: 18px; height: 18px;"></i>
+                            GitHub
+                        </a>
+                        <a href="#complete-example" class="btn ripple-btn">View Example</a>
+                    </div>
+                    
+                    <div class="hero-image-container">
+                        <img src="https://raw.githubusercontent.com/gaphop123/GaphopUI/main/main.png" alt="GaphopUI Preview" onerror="this.src='https://placehold.co/1000x500/141b21/00A2FF?text=GaphopUI+Preview'">
+                    </div>
+                </section>
+
+                <!-- Introduction -->
+                <section id="introduction">
+                    <h2>Introduction</h2>
+                    <p class="lead">GaphopUI is a highly advanced, modern UI library designed for exploit scripts on Roblox.</p>
+                    <p>GaphopUI is a Roblox UI Library inspired by Rayfield while adding Fluent Design, Windows 11 animations and modern UI principles. Experience sleek animations, acrylic blur, and seamless components that give your scripts a premium feel.</p>
+                    
+                    <h3>Creator</h3>
+                    <p>Created by Roblox820kchg and Roblox810kchg</p>
+                    <div class="gallery-grid">
+                        <div class="gallery-item">
+                            <img src="https://raw.githubusercontent.com/gaphop123/GaphopUI/main/820.png" alt="GaphopUI Example 1" onerror="this.src='https://placehold.co/500x300/141b21/00A2FF?text=Example+1'">
+                        </div>
+                        <div class="gallery-item">
+                            <img src="https://raw.githubusercontent.com/gaphop123/GaphopUI/main/810.webp" alt="GaphopUI Example 2" onerror="this.src='https://placehold.co/500x300/141b21/00A2FF?text=Example+2'">
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Installation -->
+                <section id="installation">
+                    <h2>Installation</h2>
+                    <p>Getting started with GaphopUI is incredibly simple. Execute the following `loadstring` in your executor.</p>
+                    
+                    <div class="code-container">
+                        <div class="code-header">
+                            <span class="code-lang">Lua</span>
+                            <button class="btn-copy">
+                                <i data-lucide="copy" style="width: 14px; height: 14px;"></i> Copy
+                            </button>
+                        </div>
+                        <div class="code-content-wrapper">
+                            <div class="line-numbers"></div>
+                            <pre class="code-block" data-lang="lua">local GaphopUI = loadstring(game:HttpGet("https://raw.githubusercontent.com/gaphop123/GaphopUI/refs/heads/main/main.lua"))()</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Window -->
+                <section id="window">
+                    <h2>Window</h2>
+                    <p>The window is the core container of your UI. It initializes the main drawing environment and sets up the theme.</p>
+                    
+                    <div class="code-container">
+                        <div class="code-header">
+                            <span class="code-lang">Lua</span>
+                            <button class="btn-copy">
+                                <i data-lucide="copy" style="width: 14px; height: 14px;"></i> Copy
+                            </button>
+                        </div>
+                        <div class="code-content-wrapper">
+                            <div class="line-numbers"></div>
+                            <pre class="code-block" data-lang="lua">local Window = GaphopUI:CreateWindow({
+    Name = "GaphopUI",
+    ShowText = "V2",
+    Icon = "eye",
+    LoadingTitle = "GaphopUI Engine",
+    LoadingSubtitle = "GaphopUI is loaded!"
+})</pre>
+                        </div>
+                    </div>
+
+                    <div style="background: var(--bg-surface); padding: 24px; border-radius: var(--radius-lg); border: 1px solid var(--border-subtle); margin-top: 16px;">
+                        <h3>Properties</h3>
+                        <ul style="padding-left: 20px; color: var(--text-secondary);">
+                            <li><strong style="color: var(--text-primary);">Name:</strong> <span class="sh-str">string</span> - The main title of your UI window.</li>
+                            <li><strong style="color: var(--text-primary);">ShowText:</strong> <span class="sh-str">string</span> - Subtitle or version text shown next to the name.</li>
+                            <li><strong style="color: var(--text-primary);">Icon:</strong> <span class="sh-str">string</span> - Lucide icon name to display in the top left.</li>
+                            <li><strong style="color: var(--text-primary);">LoadingTitle:</strong> <span class="sh-str">string</span> - Text shown on the initial loading screen.</li>
+                            <li><strong style="color: var(--text-primary);">LoadingSubtitle:</strong> <span class="sh-str">string</span> - Smaller text below the loading title.</li>
+                        </ul>
+                    </div>
+                </section>
+
+                <!-- Tabs -->
+                <section id="tabs">
+                    <h2>Tabs</h2>
+                    <p>Tabs help organize your script into distinct categories within the sidebar. <code>Window:CreateTab()</code></p>
+                    
+                    <div class="code-container">
+                        <div class="code-header">
+                            <span class="code-lang">Lua</span>
+                            <button class="btn-copy">
+                                <i data-lucide="copy" style="width: 14px; height: 14px;"></i> Copy
+                            </button>
+                        </div>
+                        <div class="code-content-wrapper">
+                            <div class="line-numbers"></div>
+                            <pre class="code-block" data-lang="lua">local GeneralTab = Window:CreateTab("General","home")</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Section -->
+                <section id="section">
+                    <h2>Section</h2>
+                    <p>Sections allow you to group related components together under a capitalized label inside a tab.</p>
+                    <span class="badge badge-warning">
+                        <i data-lucide="alert-triangle" style="width: 14px; height: 14px;"></i>
+                        This feature currently has a bug.
+                    </span>
+                    
+                    <div class="code-container">
+                        <div class="code-header">
+                            <span class="code-lang">Lua</span>
+                            <button class="btn-copy">
+                                <i data-lucide="copy" style="width: 14px; height: 14px;"></i> Copy
+                            </button>
+                        </div>
+                        <div class="code-content-wrapper">
+                            <div class="line-numbers"></div>
+                            <pre class="code-block" data-lang="lua">GeneralTab:CreateSection("Smooth Animation Controls")</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Notification -->
+                <section id="notification">
+                    <h2>Notification</h2>
+                    <p>Send non-intrusive toast notifications to the user.</p>
+                    
+                    <button class="btn btn-primary ripple-btn" onclick="demoNotification()" style="margin-bottom: 16px;">
+                        <i data-lucide="bell" style="width: 18px; height: 18px;"></i> Live Preview
+                    </button>
+
+                    <div class="code-container">
+                        <div class="code-header">
+                            <span class="code-lang">Lua</span>
+                            <button class="btn-copy">
+                                <i data-lucide="copy" style="width: 14px; height: 14px;"></i> Copy
+                            </button>
+                        </div>
+                        <div class="code-content-wrapper">
+                            <div class="line-numbers"></div>
+                            <pre class="code-block" data-lang="lua">GaphopUI:Notify({
+    Title="Success",
+    Content="GaphopUI loaded successfully!"
+})</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Prompt -->
+                <section id="prompt">
+                    <h2>Prompt</h2>
+                    <p>Creates a modal confirmation dialog that blocks the rest of the UI until interacted with.</p>
+
+                    <button class="btn btn-primary ripple-btn" onclick="demoPrompt()" style="margin-bottom: 16px;">
+                        <i data-lucide="message-square" style="width: 18px; height: 18px;"></i> Live Preview
+                    </button>
+
+                    <div class="code-container">
+                        <div class="code-header">
+                            <span class="code-lang">Lua</span>
+                            <button class="btn-copy">
+                                <i data-lucide="copy" style="width: 14px; height: 14px;"></i> Copy
+                            </button>
+                        </div>
+                        <div class="code-content-wrapper">
+                            <div class="line-numbers"></div>
+                            <pre class="code-block" data-lang="lua">GaphopUI:CreatePrompt({
+    Title="Execute Script?",
+    Content="Are you sure?",
+    OnConfirm=function()
+        print("User confirmed execution.")
+    end
+})</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Button -->
+                <section id="button">
+                    <h2>Button</h2>
+                    <p>A simple clickable button that executes a callback function.</p>
+                    <div class="code-container">
+                        <div class="code-header">
+                            <span class="code-lang">Lua</span>
+                            <button class="btn-copy">
+                                <i data-lucide="copy" style="width: 14px; height: 14px;"></i> Copy
+                            </button>
+                        </div>
+                        <div class="code-content-wrapper">
+                            <div class="line-numbers"></div>
+                            <pre class="code-block" data-lang="lua">GeneralTab:CreateButton({
+    Name="Test",
+    Callback=function()
+        print("Button clicked!")
+    end
+})</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Toggle -->
+                <section id="toggle">
+                    <h2>Toggle</h2>
+                    <p>A boolean switch used for turning features on or off.</p>
+                    <div class="code-container">
+                        <div class="code-header">
+                            <span class="code-lang">Lua</span>
+                            <button class="btn-copy">
+                                <i data-lucide="copy" style="width: 14px; height: 14px;"></i> Copy
+                            </button>
+                        </div>
+                        <div class="code-content-wrapper">
+                            <div class="line-numbers"></div>
+                            <pre class="code-block" data-lang="lua">GeneralTab:CreateToggle({
+    Name="Toggle",
+    CurrentValue=true,
+    Callback=function(v)
+        print("Toggle state: ", v)
+    end
+})</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Slider -->
+                <section id="slider">
+                    <h2>Slider</h2>
+                    <p>Allows users to select a number from a specified range.</p>
+                    <div class="code-container">
+                        <div class="code-header">
+                            <span class="code-lang">Lua</span>
+                            <button class="btn-copy">
+                                <i data-lucide="copy" style="width: 14px; height: 14px;"></i> Copy
+                            </button>
+                        </div>
+                        <div class="code-content-wrapper">
+                            <div class="line-numbers"></div>
+                            <pre class="code-block" data-lang="lua">GeneralTab:CreateSlider({
+    Name="Speed",
+    Range={0,100},
+    CurrentValue=50,
+    Suffix="%",
+    Callback=function(v)
+        print("Slider value: ", v)
+    end
+})</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Input -->
+                <section id="input">
+                    <h2>Input</h2>
+                    <p>A text box for the user to input string data.</p>
+                    <div class="code-container">
+                        <div class="code-header">
+                            <span class="code-lang">Lua</span>
+                            <button class="btn-copy">
+                                <i data-lucide="copy" style="width: 14px; height: 14px;"></i> Copy
+                            </button>
+                        </div>
+                        <div class="code-content-wrapper">
+                            <div class="line-numbers"></div>
+                            <pre class="code-block" data-lang="lua">GeneralTab:CreateInput({
+    Name="Player Name",
+    PlaceholderText="Type here...",
+    Callback=function(text)
+        print("Input text: ", text)
+    end
+})</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Dropdown -->
+                <section id="dropdown">
+                    <h2>Dropdown</h2>
+                    <p>A selection menu to choose one option from a list.</p>
+                    <div class="code-container">
+                        <div class="code-header">
+                            <span class="code-lang">Lua</span>
+                            <button class="btn-copy">
+                                <i data-lucide="copy" style="width: 14px; height: 14px;"></i> Copy
+                            </button>
+                        </div>
+                        <div class="code-content-wrapper">
+                            <div class="line-numbers"></div>
+                            <pre class="code-block" data-lang="lua">GeneralTab:CreateDropdown({
+    Name="Aimbot Part",
+    Options={
+        "Head",
+        "HumanoidRootPart",
+        "Torso"
+    },
+    CurrentOption="Head",
+    Callback=function(option)
+        print("Selected part: ", option)
+    end
+})</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Color Picker -->
+                <section id="color-picker">
+                    <h2>Color Picker</h2>
+                    <p>An interactive widget to choose RGB values.</p>
+                    <div class="code-container">
+                        <div class="code-header">
+                            <span class="code-lang">Lua</span>
+                            <button class="btn-copy">
+                                <i data-lucide="copy" style="width: 14px; height: 14px;"></i> Copy
+                            </button>
+                        </div>
+                        <div class="code-content-wrapper">
+                            <div class="line-numbers"></div>
+                            <pre class="code-block" data-lang="lua">GeneralTab:CreateColorPicker({
+    Name="ESP Color",
+    Color=Color3.fromRGB(0,162,255),
+    Callback=function(color)
+        print("New color selected: ", color)
+    end
+})</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Keybind -->
+                <section id="keybind">
+                    <h2>Keybind</h2>
+                    <p>Assign keyboard combinations to trigger functions.</p>
+                    <div class="code-container">
+                        <div class="code-header">
+                            <span class="code-lang">Lua</span>
+                            <button class="btn-copy">
+                                <i data-lucide="copy" style="width: 14px; height: 14px;"></i> Copy
+                            </button>
+                        </div>
+                        <div class="code-content-wrapper">
+                            <div class="line-numbers"></div>
+                            <pre class="code-block" data-lang="lua">GeneralTab:CreateKeybind({
+    Name="Quick Action",
+    CurrentKeybind=Enum.KeyCode.Q,
+    Callback=function(key)
+        print("Key pressed: ", key.Name)
+    end
+})</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Complete Example -->
+                <section id="complete-example">
+                    <h2>Complete Example</h2>
+                    <p>Here is a fully functional script combining various GaphopUI components.</p>
+                    <div class="code-container">
+                        <div class="code-header">
+                            <span class="code-lang">Lua</span>
+                            <button class="btn-copy">
+                                <i data-lucide="copy" style="width: 14px; height: 14px;"></i> Copy
+                            </button>
+                        </div>
+                        <div class="code-content-wrapper">
+                            <div class="line-numbers"></div>
+                            <pre class="code-block" data-lang="lua">local GaphopUI = loadstring(game:HttpGet("https://raw.githubusercontent.com/gaphop123/GaphopUI/refs/heads/main/main.lua"))()
+
+local Window = GaphopUI:CreateWindow({
+    Name = "GaphopUI",
+    ShowText = "Ultimate",
+    Icon = "layout-dashboard",
+    LoadingTitle = "GaphopUI Engine",
+    LoadingSubtitle = "Loading Ultimate Version..."
+})
+
+local GeneralTab = Window:CreateTab("General", "home")
+local Section = GeneralTab:CreateSection("Smooth Animation Controls")
+
+GeneralTab:CreateToggle({
+    Name = "Sample Toggle",
+    CurrentValue = true,
+    Callback = function(v) 
+        print("Toggled:", v) 
+    end
+})
+
+GeneralTab:CreateSlider({
+    Name = "Sample Slider",
+    Range = {0, 100},
+    CurrentValue = 50,
+    Suffix = "%",
+    Callback = function(v) 
+        print("Slider:", v) 
+    end
+})
+
+GeneralTab:CreateButton({
+    Name="Execute Setup",
+    Callback=function()
+        GaphopUI:Notify({
+            Title="Execution",
+            Content="Setup was executed successfully!"
+        })
+    end
+})</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- API Reference & FAQ placeholders to complete navigation -->
+                <section id="api-reference">
+                    <h2>API Reference</h2>
+                    <p>Additional global methods provided by the engine.</p>
+                    <ul>
+                        <li><code>GaphopUI:Destroy()</code> - Destroys the UI and cleans up connections.</li>
+                        <li><code>GaphopUI:SetTheme(themeName)</code> - Dynamically change colors.</li>
+                    </ul>
+                </section>
+
+                <section id="faq">
+                    <h2>FAQ</h2>
+                    <p><strong>Q: Does it support mobile executors?</strong><br>A: Yes, GaphopUI is designed to work on all modern executors supporting Drawing library and standard UI instances.</p>
+                </section>
+
+                <footer>
+                    <div>&copy; 2026 GaphopUI - Created by Roblox820kchg</div>
+                    <div>
+                        <a href="https://github.com/gaphop123/GaphopUI" target="_blank" style="display: flex; align-items: center; gap: 4px;">
+                            <i data-lucide="github" style="width: 14px; height: 14px;"></i> GitHub
+                        </a>
+                    </div>
+                </footer>
+            </main>
+        </div>
+    </div>
+
+    <!-- Modals & Overlays -->
+    <div class="demo-overlay" id="demo-prompt-overlay">
+        <div class="demo-modal">
+            <div class="demo-modal-header">
+                Execute Script?
+            </div>
+            <div class="demo-modal-body">
+                Are you sure you want to execute this action?
+            </div>
+            <div class="demo-modal-footer">
+                <button class="btn ripple-btn" onclick="closePrompt()">Cancel</button>
+                <button class="btn btn-primary ripple-btn" onclick="confirmPrompt()">Confirm</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="demo-notification" id="demo-toast">
+        <div class="demo-notification-title">
+            <i data-lucide="check-circle" style="color: var(--accent); width: 16px; height: 16px;"></i>
+            Success
+        </div>
+        <div class="demo-notification-desc">GaphopUI loaded successfully!</div>
+    </div>
+
+    <div class="back-to-top" id="backToTop" onclick="window.scrollTo(0,0)">
+        <i data-lucide="chevron-up"></i>
+    </div>
+
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // Syntax Highlighting (Lua)
+        function highlightLua(code) {
+            let highlighted = code
+                // Comments
+                .replace(/(--.*)/g, '<span class="sh-com">$1</span>')
+                // Strings (basic matching for both single and double quotes)
+                .replace(/(["'])(?:(?=(\\?))\2.)*?\1/g, '<span class="sh-str">$&</span>')
+                // Numbers
+                .replace(/\b(\d+)\b/g, '<span class="sh-num">$1</span>')
+                // Keywords
+                .replace(/\b(local|function|return|if|then|else|elseif|end|for|while|do|in|and|or|not|true|false|nil)\b/g, '<span class="sh-kw">$1</span>')
+                // Methods/Functions (e.g., :CreateWindow, .fromRGB)
+                .replace(/([:\.])(\w+)(?=\s*\()/g, '$1<span class="sh-func">$2</span>')
+                // Globals/Enums commonly used in Roblox
+                .replace(/\b(Color3|Enum|game|workspace|print|loadstring)\b/g, '<span class="sh-prop">$1</span>');
+            return highlighted;
+        }
+
+        // Apply Syntax Highlighting and Line Numbers
+        document.querySelectorAll('.code-block').forEach(block => {
+            const code = block.textContent;
+            block.innerHTML = highlightLua(code);
+            
+            const lineCount = code.split('\n').length;
+            const lineNumbersContainer = block.parentElement.querySelector('.line-numbers');
+            if (lineNumbersContainer) {
+                let numbersHTML = '';
+                for (let i = 1; i <= lineCount; i++) {
+                    numbersHTML += `<div>${i}</div>`;
+                }
+                lineNumbersContainer.innerHTML = numbersHTML;
+            }
+        });
+
+        // Copy Code Functionality
+        document.querySelectorAll('.btn-copy').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const codeBlock = btn.parentElement.nextElementSibling.querySelector('.code-block');
+                const textToCopy = codeBlock.textContent;
+
+                // Fallback approach per guidelines
+                const textArea = document.createElement("textarea");
+                textArea.value = textToCopy;
+                document.body.appendChild(textArea);
+                textArea.select();
+                try {
+                    document.execCommand('copy');
+                    const originalHTML = btn.innerHTML;
+                    btn.innerHTML = `<i data-lucide="check" style="width: 14px; height: 14px; color: var(--accent);"></i> Copied!`;
+                    lucide.createIcons();
+                    setTimeout(() => {
+                        btn.innerHTML = originalHTML;
+                        lucide.createIcons();
+                    }, 2000);
+                } catch (err) {
+                    console.error('Failed to copy', err);
+                }
+                document.body.removeChild(textArea);
+            });
+        });
+
+        // Theme Switcher
+        const html = document.documentElement;
+        const themeToggle = document.getElementById('theme-toggle');
+        const sunIcon = document.querySelector('.sun-icon');
+        const moonIcon = document.querySelector('.moon-icon');
+
+        // Check local storage for theme
+        const savedTheme = localStorage.getItem('gaphop-theme') || 'dark';
+        html.setAttribute('data-theme', savedTheme);
+        updateThemeIcons(savedTheme);
+
+        themeToggle.addEventListener('click', () => {
+            const currentTheme = html.getAttribute('data-theme');
+            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            
+            html.setAttribute('data-theme', newTheme);
+            localStorage.setItem('gaphop-theme', newTheme);
+            updateThemeIcons(newTheme);
+        });
+
+        function updateThemeIcons(theme) {
+            if (theme === 'dark') {
+                sunIcon.style.display = 'none';
+                moonIcon.style.display = 'block';
+            } else {
+                sunIcon.style.display = 'block';
+                moonIcon.style.display = 'none';
+            }
+        }
+
+        // Ripple Effect
+        document.querySelectorAll('.ripple-btn').forEach(btn => {
+            btn.addEventListener('mousedown', function (e) {
+                const rect = btn.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                
+                const ripple = document.createElement('span');
+                ripple.classList.add('ripple');
+                ripple.style.left = `${x}px`;
+                ripple.style.top = `${y}px`;
+                
+                // Make it a circle covering the button
+                const size = Math.max(rect.width, rect.height);
+                ripple.style.width = ripple.style.height = `${size}px`;
+                ripple.style.marginLeft = ripple.style.marginTop = `-${size / 2}px`;
+                
+                btn.appendChild(ripple);
+                setTimeout(() => ripple.remove(), 600);
+            });
+        });
+
+        // Scroll Spy
+        const sections = document.querySelectorAll('section');
+        const navLinks = document.querySelectorAll('.sidebar-link');
+        const backToTop = document.getElementById('backToTop');
+
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                if (scrollY >= sectionTop - 100) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href').includes(current)) {
+                    link.classList.add('active');
+                }
+            });
+
+            // Back to top visibility
+            if (window.scrollY > 300) {
+                backToTop.classList.add('visible');
+            } else {
+                backToTop.classList.remove('visible');
+            }
+        });
+
+        // Search Functionality
+        const searchInput = document.getElementById('search-input');
+        const searchResults = document.getElementById('search-results');
+        
+        const searchData = Array.from(sections).map(section => ({
+            id: section.id,
+            title: section.querySelector('h1, h2')?.textContent || '',
+            content: section.querySelector('p')?.textContent || ''
+        })).filter(item => item.title); // Filter out empty ones
+
+        searchInput.addEventListener('input', (e) => {
+            const query = e.target.value.toLowerCase();
+            searchResults.innerHTML = '';
+            
+            if (query.length < 2) {
+                searchResults.classList.remove('active');
+                return;
+            }
+
+            const results = searchData.filter(item => 
+                item.title.toLowerCase().includes(query) || 
+                item.content.toLowerCase().includes(query)
+            );
+
+            if (results.length > 0) {
+                results.forEach(result => {
+                    const el = document.createElement('a');
+                    el.href = `#${result.id}`;
+                    el.className = 'search-result-item';
+                    el.innerHTML = `
+                        <div class="search-result-title">${result.title}</div>
+                        <div class="search-result-excerpt">${result.content.substring(0, 50)}...</div>
+                    `;
+                    el.addEventListener('click', () => {
+                        searchResults.classList.remove('active');
+                        searchInput.value = '';
+                    });
+                    searchResults.appendChild(el);
+                });
+                searchResults.classList.add('active');
+            } else {
+                const el = document.createElement('div');
+                el.className = 'search-result-item';
+                el.style.color = 'var(--text-muted)';
+                el.textContent = 'No results found.';
+                searchResults.appendChild(el);
+                searchResults.classList.add('active');
+            }
+        });
+
+        // Hide search on click outside
+        document.addEventListener('click', (e) => {
+            if (!searchInput.contains(e.target) && !searchResults.contains(e.target)) {
+                searchResults.classList.remove('active');
+            }
+        });
+
+        // Mobile Menu Toggle
+        const menuBtn = document.getElementById('menu-btn');
+        const sidebar = document.getElementById('sidebar');
+
+        menuBtn.addEventListener('click', () => {
+            sidebar.classList.toggle('active');
+        });
+
+        // Close sidebar on link click (mobile)
+        document.querySelectorAll('.sidebar-link').forEach(link => {
+            link.addEventListener('click', () => {
+                if (window.innerWidth <= 768) {
+                    sidebar.classList.remove('active');
+                }
+            });
+        });
+
+        // Live Demo Triggers
+        const promptOverlay = document.getElementById('demo-prompt-overlay');
+        const toast = document.getElementById('demo-toast');
+
+        window.demoPrompt = function() {
+            promptOverlay.classList.add('active');
+        }
+
+        window.closePrompt = function() {
+            promptOverlay.classList.remove('active');
+        }
+
+        window.confirmPrompt = function() {
+            promptOverlay.classList.remove('active');
+            setTimeout(() => {
+                demoNotification();
+            }, 300);
+        }
+
+        let toastTimeout;
+        window.demoNotification = function() {
+            clearTimeout(toastTimeout);
+            toast.classList.add('active');
+            toastTimeout = setTimeout(() => {
+                toast.classList.remove('active');
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
+  stroke-linejoin="round"
+>
+  <path d="M 12 17.5 L 12 5.5" />
+  <path d="M12 5.5 L17 10.5" />
+  <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4" />
+  <path d="m7 10.5 5-5" />
+</svg>
